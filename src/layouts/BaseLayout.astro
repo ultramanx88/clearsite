@@ -1,0 +1,115 @@
+---
+import '../styles/global.css';
+import MobileCtaBar from '@/components/MobileCtaBar.astro';
+import { siteConfig } from '@/config/site';
+
+type Props = {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+};
+
+const {
+  title = siteConfig.title,
+  description = siteConfig.description,
+  canonicalPath = '/',
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(canonicalPath, siteConfig.canonicalUrl).toString();
+const ogImage = new URL('/og.webp', siteConfig.canonicalUrl).toString();
+---
+
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex,follow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#161616" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="th_TH" />
+    <meta property="og:site_name" content={siteConfig.siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {siteConfig.analytics.googleSearchConsoleVerification && (
+      <meta name="google-site-verification" content={siteConfig.analytics.googleSearchConsoleVerification} />
+    )}
+    {siteConfig.analytics.bingWebmasterVerification && (
+      <meta name="msvalidate.01" content={siteConfig.analytics.bingWebmasterVerification} />
+    )}
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+
+      (() => {
+        let loaded = false;
+        const loadAnalytics = () => {
+          if (loaded) return;
+          loaded = true;
+
+          const script = document.createElement('script');
+          script.async = true;
+          script.src = 'https://www.googletagmanager.com/gtag/js?id=G-7XJN0D1W07';
+          document.head.appendChild(script);
+
+          gtag('js', new Date());
+          gtag('config', 'G-7XJN0D1W07');
+        };
+
+        const events = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+        events.forEach((eventName) => {
+          window.addEventListener(eventName, loadAnalytics, { once: true, passive: true });
+        });
+
+        window.addEventListener(
+          'load',
+          () => {
+            window.setTimeout(loadAnalytics, 10000);
+          },
+          { once: true },
+        );
+      })();
+    </script>
+    <slot name="head" />
+  </head>
+  <body class="pb-20 md:pb-0">
+    <slot />
+    <MobileCtaBar />
+    <script is:inline>
+      (() => {
+        const hydrateEmailLinks = () => {
+          document.querySelectorAll('[data-email-link]').forEach((link) => {
+            const user = link.getAttribute('data-email-user');
+            const domain = link.getAttribute('data-email-domain');
+            if (!user || !domain) return;
+
+            const address = `${user}@${domain}`;
+            link.setAttribute('href', `mailto:${address}`);
+            link.textContent = address;
+          });
+        };
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', hydrateEmailLinks, { once: true });
+        } else {
+          hydrateEmailLinks();
+        }
+      })();
+    </script>
+  </body>
+</html>

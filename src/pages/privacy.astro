@@ -1,0 +1,39 @@
+---
+import Footer from '@/components/Footer.astro';
+import Header from '@/components/Header.astro';
+import EmailLink from '@/components/EmailLink.astro';
+import { siteConfig } from '@/config/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title={`Privacy Policy | ${siteConfig.siteName}`}
+  description="นโยบายความเป็นส่วนตัวของรับรื้อถอน.site สำหรับการติดต่อผ่านโทรศัพท์ LINE อีเมล และการใช้งานข้อมูลวิเคราะห์เว็บไซต์"
+  canonicalPath="/privacy/"
+>
+  <Header />
+  <main class="bg-concrete">
+    <section class="mx-auto max-w-4xl px-4 py-14 leading-8 text-steel lg:px-6">
+      <h1 class="text-4xl font-black text-ink">Privacy Policy</h1>
+      <p class="mt-5">
+        นโยบายนี้เป็นฉบับเริ่มต้นและควรตรวจทานอีกครั้งก่อนใช้งานจริง โดยเฉพาะเมื่อเปิดใช้งาน analytics
+        เครื่องมือวัดผล หรือแบบฟอร์มติดต่อเพิ่มเติม
+      </p>
+      <h2 class="mt-8 text-2xl font-black text-ink">ข้อมูลที่อาจได้รับ</h2>
+      <p class="mt-3">
+        เว็บไซต์นี้ไม่มีระบบสมาชิกและไม่มีฐานข้อมูล ในเวอร์ชันเริ่มต้นจะมีเพียงลิงก์โทรศัพท์ LINE และอีเมล
+        หากผู้ใช้งานติดต่อผ่านช่องทางเหล่านั้น ข้อมูลจะถูกจัดการตามช่องทางที่ผู้ใช้งานเลือก
+      </p>
+      <h2 class="mt-8 text-2xl font-black text-ink">Analytics</h2>
+      <p class="mt-3">
+        เว็บไซต์นี้ใช้ Google Analytics เพื่อดูภาพรวมการเข้าชม เช่น จำนวนผู้เข้าชม หน้าเว็บที่ถูกเปิด
+        และแหล่งที่มาของการเข้าชม โดยใช้ข้อมูลเพื่อปรับปรุงเนื้อหา ประสิทธิภาพ และการให้บริการของเว็บไซต์
+      </p>
+      <h2 class="mt-8 text-2xl font-black text-ink">การติดต่อ</h2>
+      <p class="mt-3">
+        หากต้องการสอบถามเกี่ยวกับข้อมูลส่วนบุคคล กรุณาติดต่อ <EmailLink class="underline decoration-steel/30 underline-offset-4" />
+      </p>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

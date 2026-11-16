@@ -1,0 +1,34 @@
+services:
+  clearsite-web:
+    container_name: clearsite-web
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: clearsite-web:local
+    restart: unless-stopped
+    networks:
+      - clearsite-network
+    ports:
+      - "127.0.0.1:${CLEARSITE_HOST_PORT:-18080}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /config
+      - /data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 128m
+    cpus: "0.25"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+networks:
+  clearsite-network:
+    name: clearsite-network
+    driver: bridge

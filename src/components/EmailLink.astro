@@ -1,0 +1,24 @@
+---
+import { siteConfig } from '@/config/site';
+
+type Props = {
+  class?: string;
+  label?: string;
+};
+
+const [user, domain] = siteConfig.email.split('@');
+const className = Astro.props.class ?? '';
+const label = Astro.props.label ?? `${user} [at] ${domain}`;
+---
+
+<a
+  class={className}
+  href="#contact"
+  data-email-link
+  data-email-user={user}
+  data-email-domain={domain}
+  data-email-label={label}
+  aria-label="ส่งอีเมล"
+>
+  {label}
+</a>

@@ -1,0 +1,203 @@
+---
+import Footer from '@/components/Footer.astro';
+import Header from '@/components/Header.astro';
+import { lineHref, siteConfig, telHref } from '@/config/site';
+import { getSeoPageBySlug, seoPages, type SeoPage } from '@/data/seo-pages';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+  return seoPages.map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+
+const relatedPages = page.relatedSlugs
+  .map((slug: string) => getSeoPageBySlug(slug))
+  .filter((related: SeoPage | undefined): related is SeoPage => Boolean(related));
+
+const kindLabel = page.kind === 'equipment' ? 'บริการรถขุดรายวัน' : page.kind === 'guide' ? 'คำแนะนำหน้างาน' : 'บริการรับรื้อถอน';
+const serviceType = page.kind === 'equipment' ? 'เช่ารถขุดรายวัน' : page.kind === 'guide' ? 'คำแนะนำและประเมินงานรื้อถอน' : 'รับรื้อถอน';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: page.title,
+    serviceType,
+    provider: {
+      '@type': 'ProfessionalService',
+      name: siteConfig.businessName,
+      url: siteConfig.canonicalUrl,
+      telephone: siteConfig.phone,
+      address: siteConfig.address,
+      sameAs: siteConfig.socialLinks,
+    },
+    areaServed: page.areas,
+    description: page.description,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: page.faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  },
+];
+---
+
+<BaseLayout title={page.metaTitle} description={page.description} canonicalPath={`/${page.slug}/`}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head"></script>
+  <Header />
+  <main>
+    <section class="relative isolate overflow-hidden bg-ink text-white">
+      <picture>
+        <source
+          srcset="/images/demolition-hero-768.avif 768w, /images/demolition-hero-1280.avif 1280w, /images/demolition-hero-1600.avif 1600w, /images/demolition-hero.avif 2048w"
+          sizes="100vw"
+          type="image/avif"
+        />
+        <source
+          srcset="/images/demolition-hero-768.webp 768w, /images/demolition-hero-1280.webp 1280w, /images/demolition-hero-1600.webp 1600w, /images/demolition-hero.webp 2048w"
+          sizes="100vw"
+          type="image/webp"
+        />
+        <img
+          src="/images/demolition-hero-1280.webp"
+          alt="รถขุดสำหรับงานรื้อถอนและเคลียร์พื้นที่"
+          width="2048"
+          height="1152"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          class="absolute inset-0 -z-20 h-full w-full object-cover"
+        />
+      </picture>
+      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-black/90 via-black/70 to-black/35"></div>
+      <div class="hazard-strip absolute bottom-0 left-0 right-0 h-2" aria-hidden="true"></div>
+      <div class="mx-auto max-w-6xl px-4 py-16 md:py-20 lg:px-6">
+        <p class="inline-flex rounded-sm bg-safety px-3 py-1 text-sm font-black text-ink">
+          {kindLabel}
+        </p>
+        <h1 class="hero-shadow mt-5 max-w-4xl text-4xl font-black leading-tight tracking-normal sm:text-5xl lg:text-6xl">
+          {page.h1}
+        </h1>
+        <p class="hero-shadow mt-5 max-w-3xl text-lg leading-8 text-white/85">{page.description}</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a class="rounded-sm bg-safety px-5 py-3 text-center text-lg font-black text-ink hover:bg-[#ffd15d]" href={telHref}>
+            โทร 08 7681 3472
+          </a>
+          <a class="rounded-sm border border-white/45 bg-black/25 px-5 py-3 text-center font-bold text-white hover:bg-white/10" href={lineHref}>
+            ส่งรูปประเมินฟรีทาง LINE
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-concrete py-14 md:py-18">
+      <div class="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-[1.1fr_0.9fr] lg:px-6">
+        <article class="rounded-sm border border-black/10 bg-white p-6">
+          <h2 class="text-3xl font-black text-ink">{page.title}</h2>
+          <p class="mt-4 leading-8 text-steel">{page.intro}</p>
+          <p class="mt-4 leading-8 text-steel">{page.localContext}</p>
+        </article>
+        <aside class="rounded-sm bg-ink p-6 text-white">
+          <h2 class="text-2xl font-black">เหมาะกับงานแบบไหน</h2>
+          <ul class="mt-5 space-y-3 text-white/82">
+            {page.bestFor.map((item: string) => <li class="rounded-sm bg-white/8 px-4 py-3 font-bold">{item}</li>)}
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="bg-white py-14 md:py-18">
+      <div class="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-2 lg:px-6">
+        <div>
+          <h2 class="text-3xl font-black text-ink">พื้นที่ย่อยที่รับงาน</h2>
+          <p class="mt-3 leading-8 text-steel">
+            รายชื่อนี้เป็นพื้นที่ตัวอย่างสำหรับช่วยประเมินระยะทางและคิวงาน รอบถัดไปสามารถแตกเป็นหน้าอำเภอเฉพาะได้
+          </p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            {page.areas.map((area: string) => <span class="rounded-sm bg-concrete px-3 py-2 font-bold text-steel">{area}</span>)}
+          </div>
+        </div>
+        <div>
+          <h2 class="text-3xl font-black text-ink">เครื่องจักรที่เกี่ยวข้อง</h2>
+          <p class="mt-3 leading-8 text-steel">
+            รุ่นเครื่องจริงที่ควรพิจารณาจะขึ้นอยู่กับทางเข้าออก พื้นที่ตั้งเครื่อง ความลึก และปริมาณงาน
+          </p>
+          <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {page.equipment.map((item: string) => <span class="rounded-sm bg-safety px-4 py-3 text-center text-xl font-black text-ink">{item}</span>)}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-ink py-14 text-white md:py-18">
+      <div class="mx-auto max-w-6xl px-4 lg:px-6">
+        <h2 class="text-3xl font-black">ก่อนประเมินราคา ควรส่งข้อมูลเหล่านี้</h2>
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {['รูปหรือวิดีโอหน้างาน', 'พิกัดและทางเข้าออก', 'รายการที่ต้องรื้อหรือขุด', 'ช่วงวันที่ต้องการเริ่มงาน'].map((item) => (
+            <article class="rounded-sm border border-white/14 bg-white/7 p-5">
+              <h3 class="font-black text-safety">{item}</h3>
+              <p class="mt-2 text-sm leading-6 text-white/76">ข้อมูลนี้ช่วยลดความคลาดเคลื่อนในการประเมินคิว เครื่องจักร และขอบเขตงาน</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-concrete py-14 md:py-18">
+      <div class="mx-auto max-w-4xl px-4 lg:px-6">
+        <h2 class="text-3xl font-black text-ink">คำถามที่พบบ่อย</h2>
+        <div class="mt-8 divide-y divide-black/10 rounded-sm border border-black/10 bg-white">
+          {page.faqs.map((faq) => (
+            <details class="group p-5">
+              <summary class="cursor-pointer list-none font-black text-ink group-open:text-rust">{faq.question}</summary>
+              <p class="mt-3 leading-8 text-steel">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white py-14 md:py-18">
+      <div class="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-[0.8fr_1.2fr] lg:px-6">
+        <div>
+          <h2 class="text-3xl font-black text-ink">หน้าที่เกี่ยวข้อง</h2>
+          <p class="mt-3 leading-8 text-steel">อ่านหน้าบริการใกล้เคียงเพื่อเทียบพื้นที่ เครื่องจักร และลักษณะงานที่เหมาะกับหน้างานของคุณ</p>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2">
+          {relatedPages.map((related) => (
+            <a class="rounded-sm border border-black/10 bg-concrete p-4 font-black text-ink hover:bg-safety" href={`/${related.slug}/`}>
+              {related.title}
+            </a>
+          ))}
+          <a class="rounded-sm border border-black/10 bg-concrete p-4 font-black text-ink hover:bg-safety" href="/">
+            กลับหน้าแรก
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-safety py-12">
+      <div class="mx-auto flex max-w-6xl flex-col gap-5 px-4 md:flex-row md:items-center md:justify-between lg:px-6">
+        <div>
+          <h2 class="text-3xl font-black text-ink">ต้องการประเมินหน้างาน?</h2>
+          <p class="mt-2 font-bold text-ink">ส่งรูป พิกัด และรายละเอียดงาน แล้วโทรคุยเพื่อเช็กคิวได้ทันที</p>
+        </div>
+        <a class="rounded-sm bg-ink px-5 py-3 text-center text-lg font-black text-white hover:bg-steel" href={telHref}>
+          โทร 08 7681 3472
+        </a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

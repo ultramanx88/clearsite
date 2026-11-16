@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="รับรื้อถอนบ้าน อาคาร ร้านค้า และสิ่งปลูกสร้าง">
+  <rect width="1200" height="630" fill="#161616"/>
+  <rect x="0" y="500" width="1200" height="130" fill="#f6b21a"/>
+  <rect x="84" y="92" width="92" height="92" fill="#f6b21a"/>
+  <path d="M106 154 130 110l24 44h-48z" fill="#161616"/>
+  <text x="84" y="255" fill="#ffffff" font-family="Arial, sans-serif" font-size="72" font-weight="900">รับรื้อถอน.site</text>
+  <text x="84" y="345" fill="#ffffff" font-family="Arial, sans-serif" font-size="46" font-weight="800">รับรื้อถอนบ้าน อาคาร ร้านค้า</text>
+  <text x="84" y="410" fill="#ffffff" font-family="Arial, sans-serif" font-size="46" font-weight="800">โกดัง โรงงาน และสิ่งปลูกสร้าง</text>
+  <text x="84" y="562" fill="#161616" font-family="Arial, sans-serif" font-size="34" font-weight="800">ประเมินหน้างาน วางแผน ขนย้ายเศษวัสดุ ส่งมอบพื้นที่</text>
+</svg>

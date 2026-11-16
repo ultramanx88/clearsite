@@ -1,0 +1,26 @@
+---
+import { lineHref, siteConfig, telHref } from '@/config/site';
+---
+
+<aside
+  class="fixed inset-x-0 bottom-0 z-50 border-t border-white/15 bg-ink/96 px-3 py-2 text-white shadow-2xl backdrop-blur md:hidden"
+  style="padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));"
+  aria-label="ติดต่อด่วน"
+>
+  <div class="mx-auto grid max-w-md grid-cols-2 gap-2">
+    <a
+      class="flex min-h-14 items-center justify-center rounded-sm bg-safety px-3 text-center text-base font-black leading-tight text-ink active:bg-warning"
+      href={telHref}
+      aria-label={`โทร ${siteConfig.phone}`}
+    >
+      โทรทันที
+    </a>
+    <a
+      class="flex min-h-14 items-center justify-center rounded-sm border border-white/25 bg-white px-3 text-center text-base font-black leading-tight text-ink active:bg-concrete"
+      href={lineHref}
+      aria-label="ส่งรูปหน้างานทาง LINE เพื่อประเมินราคา"
+    >
+      LINE ส่งรูป
+    </a>
+  </div>
+</aside>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-label="พื้นที่สำหรับเพิ่มผลงานก่อนรื้อถอน">
+  <rect width="960" height="640" fill="#f4f3ef"/>
+  <rect x="90" y="120" width="780" height="360" fill="#ffffff" stroke="#c9c5b8" stroke-width="4"/>
+  <path d="M190 430h580v40H190z" fill="#2f3437"/>
+  <path d="M260 390h110v40H260zm165-80h110v120H425zm165-140h110v260H590z" fill="#9d3f2f"/>
+  <text x="480" y="545" text-anchor="middle" fill="#161616" font-family="Arial, sans-serif" font-size="32" font-weight="700">เพิ่มภาพก่อนรื้อถอน</text>
+</svg>

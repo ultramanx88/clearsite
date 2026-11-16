@@ -1,0 +1,48 @@
+---
+import EmailLink from '@/components/EmailLink.astro';
+import { siteConfig, telHref } from '@/config/site';
+---
+
+<footer class="bg-ink text-white">
+  <div class="hazard-strip h-2" aria-hidden="true"></div>
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-[1.2fr_1fr] lg:px-6">
+    <div>
+      <p class="text-lg font-black">{siteConfig.siteName}</p>
+      <p class="mt-3 max-w-xl text-sm leading-7 text-white/75">
+        รับรื้อถอน เคลียร์พื้นที่ และเช่ารถขุดรายวัน U17, PC30, U55, PC120 และบูมยาว
+        ครอบคลุมกรุงเทพ นนทบุรี และจังหวัดใกล้เคียง
+      </p>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-[1fr_8rem]">
+      <address class="not-italic text-sm leading-7 text-white/75">
+        <strong class="block text-white">ข้อมูลติดต่อ</strong>
+        โทร: <a class="underline decoration-white/30 underline-offset-4" href={telHref}>{siteConfig.phone}</a><br />
+        LINE: {siteConfig.lineId}<br />
+        อีเมล: <EmailLink class="underline decoration-white/30 underline-offset-4" /><br />
+        พื้นที่: {siteConfig.serviceArea}
+      </address>
+      <img
+        src={siteConfig.lineQrImage}
+        alt="QR Code LINE สำหรับติดต่อรับรื้อถอน"
+        width="536"
+        height="536"
+        loading="lazy"
+        decoding="async"
+        class="w-28 rounded-sm bg-white p-2"
+      />
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 text-sm text-white/65 sm:flex-row sm:items-center sm:justify-between lg:px-6">
+      <p>Copyright {new Date().getFullYear()} {siteConfig.siteName}. All rights reserved.</p>
+      <nav class="flex gap-4" aria-label="ลิงก์ท้ายเว็บไซต์">
+        {siteConfig.socialProfiles.map((profile) => (
+          <a class="hover:text-white" href={profile.url} rel="me noopener noreferrer" target="_blank">
+            {profile.label}
+          </a>
+        ))}
+        <a class="hover:text-white" href="/privacy/">Privacy Policy</a>
+      </nav>
+    </div>
+  </div>
+</footer>

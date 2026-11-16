@@ -1,0 +1,16 @@
+{
+  "name": "รับรื้อถอน.site",
+  "short_name": "รับรื้อถอน",
+  "lang": "th",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f6f2",
+  "theme_color": "#161616",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
