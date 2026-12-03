@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 set -eu
 
-VPS_HOST="${VPS_HOST:-root@187.77.158.181}"
+VPS_HOST="${VPS_HOST:-root@119.59.103.104}"
 REMOTE_DIR="${REMOTE_DIR:-/opt/clearsite}"
 DOMAIN_ASCII="${DOMAIN_ASCII:-xn--n3cgb9ab4db1a0duk.site}"
 HOST_PORT="${CLEARSITE_HOST_PORT:-18080}"

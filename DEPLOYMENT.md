@@ -4,7 +4,7 @@
 
 ## Current production connection
 
-- VPS: `root@srv1771159.hstgr.cloud` (`187.77.158.181`)
+- VPS: `root@metrabyte` (`119.59.103.104`)
 - Server directory: `/opt/clearsite`
 - Compose project: `clearsite`
 - Public domain: `https://รับรื้อถอน.site`
@@ -15,7 +15,7 @@
 Connect and verify without changing state:
 
 ```bash
-ssh root@srv1771159.hstgr.cloud
+ssh root@119.59.103.104
 cd /opt/clearsite
 docker compose ps
 curl -fsS http://127.0.0.1:18080/
