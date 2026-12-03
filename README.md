@@ -67,6 +67,10 @@ docker compose up -d
 
 ค่า port local สำหรับทดสอบอยู่ใน `.env.example` ค่าเริ่มต้นคือ `127.0.0.1:18080:8080` เพื่อหลีกเลี่ยงการชนกับ service อื่นและไม่เปิด port นี้สู่ public โดยตรง
 
+## SEO review
+
+รันรายงาน SEO จาก GitHub Actions ได้ตามขั้นตอนใน [docs/SEO-AGENT.md](docs/SEO-AGENT.md) รายงานจะตรวจหน้าเว็บที่ build แล้วและเสนอคำแนะนำ โดยไม่แก้ไขหรือเผยแพร่เนื้อหาอัตโนมัติ
+
 ## Domain
 
 โดเมนผู้ใช้: `รับรื้อถอน.site`
