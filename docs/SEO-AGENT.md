@@ -7,18 +7,18 @@ does not edit source files, publish content, or deploy the site.
 
 ## Configure Gemini
 
-1. Create a Gemini API key in Google AI Studio.
+1. Create an API key in Google AI Studio.
 2. In the GitHub repository, open **Settings → Secrets and variables → Actions**.
 3. Add a repository secret named `GEMINI_API_KEY`. Never put the key in Astro
    code, a `PUBLIC_` variable, or a committed file.
 4. Optionally add a repository variable named `GEMINI_MODEL`; the default is
    `gemini-3.1-flash-lite`.
 
-The Gemini free tier has request limits and its current terms say submitted
-content may be used to improve Google's products. The workflow sends only
-metadata, headings, and a short excerpt from the generated public pages, plus
-basic audit findings. Review the current [Gemini API pricing and data-use
-terms](https://ai.google.dev/gemini-api/docs/pricing) before adding a key.
+Gemini's free tier has request limits, and Google's current terms say submitted
+content may be used to improve its products. The workflow sends metadata,
+headings, a short excerpt from generated public pages, and basic audit findings.
+See [Gemini API pricing and data-use terms](https://ai.google.dev/gemini-api/docs/pricing)
+before adding a key.
 
 ## Run and read a report
 
