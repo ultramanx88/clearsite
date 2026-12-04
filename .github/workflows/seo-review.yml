@@ -2,6 +2,12 @@ name: SEO review
 
 on:
   workflow_dispatch:
+    inputs:
+      notify_line:
+        description: Send the report to LINE after the review
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -39,3 +45,15 @@ jobs:
           path: reports/seo/seo-report.md
           if-no-files-found: warn
           retention-days: 30
+
+      - name: Send report to LINE
+        if: ${{ inputs.notify_line && success() }}
+        continue-on-error: true
+        run: node scripts/send-line-report.mjs
+        env:
+          LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
+          LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_SERVER_URL: ${{ github.server_url }}

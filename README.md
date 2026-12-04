@@ -71,6 +71,10 @@ docker compose up -d
 
 รันรายงาน SEO จาก GitHub Actions ได้ตามขั้นตอนใน [docs/SEO-AGENT.md](docs/SEO-AGENT.md) รายงานจะตรวจหน้าเว็บที่ build แล้วและเสนอคำแนะนำ โดยไม่แก้ไขหรือเผยแพร่เนื้อหาอัตโนมัติ
 
+## LINE SEO bot
+
+วิธีเชื่อม LINE Official Account กับคำสั่งตรวจ SEO อยู่ใน [docs/LINE-SEO-BOT.md](docs/LINE-SEO-BOT.md)
+
 ## Domain
 
 โดเมนผู้ใช้: `รับรื้อถอน.site`

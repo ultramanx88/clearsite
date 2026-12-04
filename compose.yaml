@@ -28,6 +28,44 @@ services:
       retries: 3
       start_period: 10s
 
+  clearsite-line-bot:
+    container_name: clearsite-line-bot
+    profiles:
+      - line-bot
+    build:
+      context: .
+      dockerfile: Dockerfile.line-bot
+    image: clearsite-line-bot:local
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:18081:3000"
+    environment:
+      PORT: "3000"
+      LINE_CHANNEL_SECRET: ${LINE_CHANNEL_SECRET:-}
+      LINE_CHANNEL_ACCESS_TOKEN: ${LINE_CHANNEL_ACCESS_TOKEN:-}
+      LINE_ALLOWED_USER_ID: ${LINE_ALLOWED_USER_ID:-}
+      GITHUB_ACTIONS_TOKEN: ${GITHUB_ACTIONS_TOKEN:-}
+      GITHUB_OWNER: ${GITHUB_OWNER:-ultramanx88}
+      GITHUB_REPO: ${GITHUB_REPO:-clearsite}
+      GITHUB_WORKFLOW_FILE: ${GITHUB_WORKFLOW_FILE:-seo-review.yml}
+      GITHUB_REF: ${GITHUB_REF:-main}
+      SEO_COMMAND_COOLDOWN_MS: ${SEO_COMMAND_COOLDOWN_MS:-300000}
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 96m
+    cpus: "0.10"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
 networks:
   clearsite-network:
     name: clearsite-network
