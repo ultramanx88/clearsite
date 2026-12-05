@@ -74,6 +74,7 @@ docker compose up -d
 ## LINE SEO bot
 
 วิธีเชื่อม LINE Official Account กับคำสั่งตรวจ SEO อยู่ใน [docs/LINE-SEO-BOT.md](docs/LINE-SEO-BOT.md)
+หลังตั้งค่า Gemini API key บน VPS แล้ว สามารถแชตถาม AI Agent เรื่อง SEO และเว็บไซต์ Clearsite ผ่าน LINE ได้ด้วย
 
 ## Domain
 

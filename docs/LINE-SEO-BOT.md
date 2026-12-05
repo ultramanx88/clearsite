@@ -1,6 +1,6 @@
 # สั่งตรวจ SEO และรับรายงานผ่าน LINE
 
-เส้นทางการทำงานคือ LINE webhook → container `clearsite-line-bot` → GitHub Actions → Gemini API → รายงานกลับเข้า LINE แยกจาก container เว็บไซต์ จำกัดคำสั่งไว้ที่ `ตรวจ SEO`, `ช่วยเหลือ`, และ `ID`; ไม่รองรับคำสั่ง shell ทั่วไป
+เส้นทางการทำงานมีสองแบบ: คุยถามตอบเรื่อง SEO และเว็บไซต์ Clearsite ผ่าน Gemini API โดยตรง หรือสั่ง `ตรวจ SEO` เพื่อเริ่ม GitHub Actions ตรวจเว็บไซต์และส่งรายงานกลับ LINE แยกจาก container เว็บไซต์ บอทจำบริบทแชตล่าสุดไว้ในหน่วยความจำของ container และล้างได้ด้วย `ล้างแชต`; การรีสตาร์ต container จะล้างบริบทนี้
 
 ## 1. ตั้งค่า LINE Developers
 
@@ -32,7 +32,11 @@ LINE_CHANNEL_SECRET=ใส่_channel_secret
 LINE_CHANNEL_ACCESS_TOKEN=ใส่_channel_access_token
 LINE_ALLOWED_USER_ID=
 GITHUB_ACTIONS_TOKEN=ใส่_fine_grained_token
+GEMINI_API_KEY=ใส่_Gemini_API_key
+GEMINI_MODEL=gemini-3.1-flash-lite
 ```
+
+`GEMINI_API_KEY` บน VPS ใช้สำหรับตอบแชตโดยตรง ส่วน secret ชื่อเดียวกันใน GitHub ใช้แค่ workflow ตรวจ SEO หากยังมี key เดิมอยู่ ให้นำ key เดิมมาใส่ใน `.env`; หากไม่มีแล้ว ให้สร้าง key ใหม่ใน Google AI Studio และเก็บไว้เป็นความลับ
 
 หลัง push โค้ดใหม่ขึ้น GitHub แล้ว บน VPS รัน:
 
@@ -54,8 +58,10 @@ docker compose --profile line-bot up -d --force-recreate clearsite-line-bot
 
 ## ใช้งาน
 
+- พิมพ์คำถามทั่วไปเกี่ยวกับ SEO หรือเว็บไซต์ Clearsite — ให้ Gemini ตอบใน LINE (จำกัดเฉพาะ LINE user ID ที่อนุญาต)
 - `ID` — แสดง LINE user ID สำหรับตั้งค่าสิทธิ์
 - `ช่วยเหลือ` — แสดงรายการคำสั่ง
+- `ล้างแชต` — ล้างบริบทการคุยที่เก็บไว้ในหน่วยความจำ
 - `ตรวจ SEO` — เริ่ม GitHub Actions workflow และส่งรายงานกลับเมื่อเสร็จ
 
-คำสั่ง SEO จำกัดให้ LINE user ID ใน `LINE_ALLOWED_USER_ID` เท่านั้น ใช้ cooldown ห้านาทีต่อคำสั่ง รายงานส่งกลับเป็นข้อความ LINE และมีลิงก์ไปยัง run เพื่อดาวน์โหลด artifact ฉบับเต็ม
+การคุยกับ AI และสั่งตรวจ SEO จำกัดให้ LINE user ID ใน `LINE_ALLOWED_USER_ID` เท่านั้น การแชตใช้ Gemini API key บน VPS ส่วนรายงานส่งกลับเป็นข้อความ LINE และมีลิงก์ไปยัง run เพื่อดาวน์โหลด artifact ฉบับเต็ม

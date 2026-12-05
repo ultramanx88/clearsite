@@ -50,6 +50,8 @@ services:
       GITHUB_WORKFLOW_FILE: ${GITHUB_WORKFLOW_FILE:-seo-review.yml}
       GITHUB_REF: ${GITHUB_REF:-main}
       SEO_COMMAND_COOLDOWN_MS: ${SEO_COMMAND_COOLDOWN_MS:-300000}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.1-flash-lite}
     read_only: true
     tmpfs:
       - /tmp
